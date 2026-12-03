@@ -34,5 +34,22 @@ document.body.innerHTML = `
     <div style="display: flex; gap: 20px;">
         ${bookCard(book)}
         ${bookCard(book2)}
-    </div>
-`;
+    </div>`;
+
+function discount(b, percent) {
+    return {
+        ...b,
+        price: b.price * (1 - percent / 100)
+    };
+}
+function giveDiscount() {
+    book = discount(book, 20);
+    document.body.innerHTML = `${bookCard(book)}<button onclick="giveDiscount()">הנחה נוספת</button>`;
+}
+function addOne(n) {
+    return n + 1;
+}
+let x = 5;
+x = addOne(x);
+console.log(x);
+document.body.innerHTML = `${bookCard(book)}<button onclick="giveDiscount()">קבלת הנחה</button>`;
