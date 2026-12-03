@@ -8,3 +8,15 @@ let book = {
 };
 console.log(`${book.title}-${book.pages}`);
 book.price = 70;
+
+function bookCard(b){
+    return`
+        <div>
+            <h2>📘 ${b.title}</h2>
+            <p>${b.author}</p>
+            <p>${b.pages} עמודים</p>
+            <p>💰 ${b.price} ש"ח</p>
+        </div>
+`;
+}
+document.body.innerHTML = bookCard(book);
