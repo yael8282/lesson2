@@ -7,7 +7,7 @@ let book = {
   inStock: true
 };
 console.log(`${book.title}-${book.pages}`);
-book.price = 70;
+book.price = 65;
 
 function bookCard(b){
     return`
@@ -20,3 +20,19 @@ function bookCard(b){
 `;
 }
 document.body.innerHTML = bookCard(book);
+
+function createBook(title, author, pages, price = 50){
+    return {
+        title: title,
+        author: author,
+        pages: pages,
+        price: price
+    };
+}
+let book2 = createBook("דומי נפשי", "ליבי קליין", 200, 45);
+document.body.innerHTML = `
+    <div style="display: flex; gap: 20px;">
+        ${bookCard(book)}
+        ${bookCard(book2)}
+    </div>
+`;
